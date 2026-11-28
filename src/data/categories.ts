@@ -1,41 +1,40 @@
+import { unsplashPhoto } from './unsplash';
+
 export type Category = {
   id: string;
   name: string;
   image: string;
 };
 
-// 3D emoji artwork from Microsoft's open-source Fluent Emoji set (MIT licence).
-const IMAGE_BASE = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets';
-
 export const categories: Category[] = [
   {
     id: '1',
     name: 'Stationery',
-    image: `${IMAGE_BASE}/Pencil/3D/pencil_3d.png`,
+    image: unsplashPhoto('1654931800100-2ecf6eee7c64'),
   },
   {
     id: '2',
     name: 'Snacks',
-    image: `${IMAGE_BASE}/Doughnut/3D/doughnut_3d.png`,
+    image: unsplashPhoto('1621939514649-280e2ee25f60'),
   },
   {
     id: '3',
     name: 'Study Gear',
-    image: `${IMAGE_BASE}/Books/3D/books_3d.png`,
+    image: unsplashPhoto('1616400619175-5beda3a17896'),
   },
   {
     id: '4',
     name: 'Bottles & Mugs',
-    image: `${IMAGE_BASE}/Cup%20with%20straw/3D/cup_with_straw_3d.png`,
+    image: unsplashPhoto('1625708458528-802ec79b1ed8'),
   },
   {
     id: '5',
     name: 'Room Essentials',
-    image: `${IMAGE_BASE}/Bed/3D/bed_3d.png`,
+    image: unsplashPhoto('1555854877-bab0e564b8d5'),
   },
   {
     id: '6',
     name: 'Lab Supplies',
-    image: `${IMAGE_BASE}/Test%20tube/3D/test_tube_3d.png`,
+    image: unsplashPhoto('1617155093730-a8bf47be792d'),
   },
 ];

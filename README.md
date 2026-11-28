@@ -37,7 +37,7 @@ Checks: `npx tsc --noEmit` (types) and `npx expo lint` (lint).
 Root Stack  (src/app/_layout.tsx)
 ├── (tabs)  — native tab bar, header hidden   (src/app/(tabs)/_layout.tsx)
 │   ├── Home      /          search + category grid
-│   └── Explore   /explore   campus tips
+│   └── Explore   /explore   hero banner, kit carousel (→ category), campus tips
 └── category/[id]            pushed on top of the tabs
         /category/1 … /category/5  → 2-column product FlatList
         /category/6               → valid category, 0 products → "No products yet"
@@ -54,18 +54,22 @@ src/
     _layout.tsx          Root Stack
     (tabs)/
       _layout.tsx        Tab navigator (Home, Explore)
-      index.tsx          Home: header, controlled search, category grid
-      explore.tsx        Explore: campus tips
+      index.tsx          Home: header, controlled search, category grid, pick-up points
+      explore.tsx        Explore: hero banner, ready-made kits, campus tips
     category/
       [id].tsx           Dynamic category screen (FlatList, empty + not-found states)
   components/
     CategoryCard.tsx     Reusable category tile (category + onPress)
     ProductCard.tsx      Reusable product card (product + onAdd)
+    PickupPointCard.tsx  Pick-up point card (photo, location, hours)
     app-tabs.tsx         Native tabs (iOS/Android)
     app-tabs.web.tsx     Tabs for web
   data/
     categories.ts        Category type + 6 categories
     products.ts          Product type + 15 products
+    pickupPoints.ts      PickupPoint type + 3 pick-up points
+    explore.ts           Kit and Tip types + Explore content
+    unsplash.ts          Helper that builds Unsplash photo URLs
   constants/theme.ts     Starter theme values (tab inset etc.)
 docs/screenshots/        README screenshots
 ```
@@ -132,6 +136,11 @@ export type Product = {
 - `ListEmptyComponent` shows "No products yet" for a **valid** category with zero products (Lab Supplies, ID 6).
 - An **invalid** ID shows a separate, red-tinted "Category not found" screen with a "Back to Home" button.
 
+### Polish (after A5)
+- The category cards use real photos instead of icons.
+- Home now has a **Pick-up points** section: three photo cards (Main Store, Library Kiosk, Hostel Block C Counter), each with its location and opening hours.
+- Explore has a hero banner, a horizontal **Ready-made kits** carousel and a list of campus tips. Each kit opens its category through the same `/category/[id]` route.
+
 ## Test scenarios
 
 | # | Steps | Expected result |
@@ -147,7 +156,8 @@ export type Product = {
 | 9 | Open `/category/999` (see below) | "Category not found" screen; Back to Home works |
 | 10 | Press Back / swipe back from a category | You return to Home with the search text still there |
 | 11 | Switch to the Explore tab and back | Tabs work; the category screen has no tab bar (it is in the root Stack) |
-| 12 | Rotate the phone or use a small phone | Text stays readable; Home scrolls |
+| 12 | On Explore, swipe the kits and tap **Late-Night Study Kit** | The Snacks category opens |
+| 13 | Rotate the phone or use a small phone | Text stays readable; Home scrolls |
 
 **Opening an invalid ID:** on web, go to `http://localhost:8081/category/999`. On a phone, run `npx uri-scheme open exp://<your-LAN-IP>:8081/--/category/999 --android` (or `--ios`). For a quick temporary check, you can also change `params: { id: category.id }` to `params: { id: '999' }` in `src/app/(tabs)/index.tsx`, test it, and change it back.
 
@@ -157,12 +167,13 @@ export type Product = {
 | --- | --- | --- |
 | <img src="docs/screenshots/home.png" width="230" /> | <img src="docs/screenshots/category.png" width="230" /> | <img src="docs/screenshots/empty.png" width="230" /> |
 
-| Invalid category | Explore tab |
-| --- | --- |
-| <img src="docs/screenshots/not-found.png" width="230" /> | <img src="docs/screenshots/explore.png" width="230" /> |
+| Invalid category | Pick-up points | Explore tab |
+| --- | --- | --- |
+| <img src="docs/screenshots/not-found.png" width="230" /> | <img src="docs/screenshots/pickup.png" width="230" /> | <img src="docs/screenshots/explore.png" width="230" /> |
 
 *Screenshots are from the web build at a phone-sized viewport (390×844).*
 
 ## Credits
 
-Category and product images are from [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT licence), loaded from the jsDelivr CDN.
+- Category, pick-up point and Explore photos come from [Unsplash](https://unsplash.com) and are free to use under the [Unsplash License](https://unsplash.com/license).
+- Product images are from [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT licence), loaded from the jsDelivr CDN.

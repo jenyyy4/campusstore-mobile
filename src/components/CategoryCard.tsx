@@ -18,22 +18,26 @@ export default function CategoryCard({ category, onPress }: CategoryCardProps) {
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
       accessibilityRole="button"
       accessibilityLabel={`Open ${category.name}`}>
-      <View style={styles.imageWrapper}>
-        {imageFailed ? (
+      {imageFailed ? (
+        <View style={[styles.image, styles.fallback]}>
           <Text style={styles.fallbackText}>{category.name.charAt(0)}</Text>
-        ) : (
-          <Image
-            source={{ uri: category.image }}
-            style={styles.image}
-            resizeMode="contain"
-            accessibilityIgnoresInvertColors
-            onError={() => setImageFailed(true)}
-          />
-        )}
+        </View>
+      ) : (
+        <Image
+          source={{ uri: category.image }}
+          style={styles.image}
+          resizeMode="cover"
+          accessibilityIgnoresInvertColors
+          onError={() => setImageFailed(true)}
+        />
+      )}
+
+      <View style={styles.footer}>
+        <Text style={styles.name} numberOfLines={1}>
+          {category.name}
+        </Text>
+        <Text style={styles.arrow}>›</Text>
       </View>
-      <Text style={styles.name} numberOfLines={2}>
-        {category.name}
-      </Text>
     </Pressable>
   );
 }
@@ -42,38 +46,49 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
-    paddingVertical: 16,
-    paddingHorizontal: 10,
-    alignItems: 'center',
+    overflow: 'hidden', // clips the photo to the rounded corners
     borderWidth: 1,
     borderColor: '#ECE8DE',
+    shadowColor: '#1E2A5A',
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
   },
   cardPressed: {
-    opacity: 0.7,
-    transform: [{ scale: 0.97 }],
+    opacity: 0.8,
   },
-  imageWrapper: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: '#FFF4DC',
+  image: {
+    width: '100%',
+    height: 110,
+    backgroundColor: '#EEE9DD',
+  },
+  fallback: {
     justifyContent: 'center',
     alignItems: 'center',
   },
-  image: {
-    width: 52,
-    height: 52,
-  },
   fallbackText: {
-    fontSize: 28,
+    fontSize: 34,
     fontWeight: '800',
     color: '#1E2A5A',
   },
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+  },
   name: {
-    marginTop: 10,
+    flex: 1,
     fontSize: 15,
     fontWeight: '700',
     color: '#1F2330',
-    textAlign: 'center',
+  },
+  arrow: {
+    fontSize: 22,
+    fontWeight: '600',
+    color: '#F5B841',
+    marginLeft: 6,
   },
 });

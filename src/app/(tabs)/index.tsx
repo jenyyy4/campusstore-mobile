@@ -4,8 +4,10 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CategoryCard from '@/components/CategoryCard';
+import PickupPointCard from '@/components/PickupPointCard';
 import { BottomTabInset } from '@/constants/theme';
 import { categories, type Category } from '@/data/categories';
+import { pickupPoints } from '@/data/pickupPoints';
 
 export default function HomeScreen() {
   // Controlled search input: the TextInput always shows `searchQuery`.
@@ -103,24 +105,16 @@ export default function HomeScreen() {
           ))}
         </View>
 
-        <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>Store hours</Text>
-          <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Mon – Sat</Text>
-            <Text style={styles.infoValue}>8:00 AM – 10:00 PM</Text>
-          </View>
-          <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Sunday</Text>
-            <Text style={styles.infoValue}>10:00 AM – 6:00 PM</Text>
-          </View>
-        </View>
-
-        <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>Pick-up point</Text>
-          <Text style={styles.infoBody}>
-            Ground floor, Student Activity Centre — next to the library entrance.
+        {/* PICK-UP POINTS: built from the pickupPoints array */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Pick-up points</Text>
+          <Text style={styles.sectionIntro}>
+            Collect your items from whichever spot is closest to you.
           </Text>
         </View>
+        {pickupPoints.map((point) => (
+          <PickupPointCard key={point.id} point={point} />
+        ))}
       </ScrollView>
     </SafeAreaView>
   );
@@ -283,40 +277,5 @@ const styles = StyleSheet.create({
   gridItem: {
     width: '48%',
     marginBottom: 14,
-  },
-
-  // INFO CARDS
-  infoCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
-    padding: 16,
-    marginTop: 14,
-    borderWidth: 1,
-    borderColor: '#ECE8DE',
-  },
-  infoTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#1E2A5A',
-    marginBottom: 8,
-  },
-  infoRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: 4,
-  },
-  infoLabel: {
-    fontSize: 14,
-    color: '#4A4F5C',
-  },
-  infoValue: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#1F2330',
-  },
-  infoBody: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: '#4A4F5C',
   },
 });
