@@ -10,6 +10,7 @@ CampusStore is a mobile app for browsing campus essentials: stationery, snacks, 
 | -------------- | ---------------------------- | ------ |
 | `assignment-1` | Static CampusStore Home shell | ✅     |
 | `assignment-2` | Controlled search + reusable category grid | ✅ |
+| `assignment-3` | Stack + Tabs + dynamic category detail screen | ✅ |
 
 ## Run the app
 
@@ -46,6 +47,18 @@ npx expo start
 | 2-column grid from `categories.map(...)` with `key={category.id}` and `flexWrap` | `src/app/index.tsx` → `grid` |
 | Tapping a card shows an `Alert` with that category's name | `handleCategoryPress` |
 | Polish: if an image fails to load, the card shows the category's first letter instead | `CategoryCard` → `imageFailed` |
+
+## Assignment 3: category navigation
+
+| Requirement | Where it is |
+| --- | --- |
+| Root `Stack` (tabs group + category screen) | `src/app/_layout.tsx` |
+| Native tab navigator for Home and Explore | `src/app/(tabs)/_layout.tsx` → `src/components/app-tabs.tsx` |
+| A single dynamic route for every category | `src/app/category/[id].tsx` |
+| `useRouter()` + `router.push({ pathname: '/category/[id]', params: { id } })` | `src/app/(tabs)/index.tsx` → `handleCategoryPress` |
+| Typed `useLocalSearchParams<{ id: string }>()` + `categories.find(...)` | `src/app/category/[id].tsx` |
+| Header title `category?.name ?? 'Category'` | `<Stack.Screen options={{ title: … }} />` |
+| An unknown ID such as `/category/999` shows "Category not found" without crashing | `[id].tsx` → not-found branch |
 
 ## Screenshots
 
