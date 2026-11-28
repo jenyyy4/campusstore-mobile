@@ -11,6 +11,7 @@ CampusStore is a mobile app for browsing campus essentials: stationery, snacks, 
 | `assignment-1` | Static CampusStore Home shell | ✅     |
 | `assignment-2` | Controlled search + reusable category grid | ✅ |
 | `assignment-3` | Stack + Tabs + dynamic category detail screen | ✅ |
+| `assignment-4` | Typed products + category filtering + reusable ProductCard | ✅ |
 
 ## Run the app
 
@@ -59,6 +60,20 @@ npx expo start
 | Typed `useLocalSearchParams<{ id: string }>()` + `categories.find(...)` | `src/app/category/[id].tsx` |
 | Header title `category?.name ?? 'Category'` | `<Stack.Screen options={{ title: … }} />` |
 | An unknown ID such as `/category/999` shows "Category not found" without crashing | `[id].tsx` → not-found branch |
+
+## Assignment 4: products and reusable cards
+
+| Requirement | Where it is |
+| --- | --- |
+| `Product` type `{ id, categoryId, name, price, quantity, image }` | `src/data/products.ts` |
+| 15 products, 3 in each of categories 1–5; every `categoryId` is a real category ID | `src/data/products.ts` |
+| `ProductCard` with `product: Product` and `onAdd: (product: Product) => void` | `src/components/ProductCard.tsx` |
+| Name (max 2 lines), image, pack size, `₹` price and an ADD button | `ProductCard` |
+| `products.filter(p => p.categoryId === id)` rendered with ScrollView + `map` and `key={product.id}` | `src/app/category/[id].tsx` |
+| ADD shows a product-specific "cart coming soon" `Alert`; no cart state | `handleAdd` |
+| Unknown category still shows "Category not found" | `if (!category)` branch |
+
+`price` is stored as a number (`85`); the screen adds the currency symbol (`₹{product.price}`).
 
 ## Screenshots
 
